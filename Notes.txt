@@ -1,0 +1,61 @@
+Q: const [email,setEmail] = useState('');
+A: It is React’s useState Hook syntax
+    useState:
+        It’s a React Hook that lets you add state (a variable that React tracks) to a functional component.
+        Normally, function components are "stateless," but useState gives them the ability to remember values between renders.
+
+    const [email, setEmail]:
+        useState returns an array with two elements:
+            The current state value (email here).
+            A function to update it (setEmail).
+    This syntax is array destructuring in JavaScript.
+
+    useState(''):
+        The argument '' (empty string) is the initial state value.
+        So at first, email = ''.
+        useState only remembers values between renders in the same session, not across page reloads.
+
+------------------------------------------------------------------------------------
+
+❌ When React does not re-render
+    - Clicking randomly anywhere on the page outside React’s managed components.
+    - Typing in an input that is uncontrolled (not tied to value={...} + onChange).
+    - Browser events that don’t trigger state updates.
+
+------------------------------------------------------------------------------------
+
+* In React if you are using VITE for building your front end then must remember that 
+    all .env file url must start with VITE_ convention.
+    * Why VITE ?
+        Fast dev server (instant startup).
+        Lightning HMR (Hot Module Reloading) → edits show in browser in milliseconds.
+        Smaller bundles for production.
+        Built-in TypeScript & JSX support (no extra config).
+        Supports modern frameworks (React, Vue, Svelte, etc.).
+
+------------------------------------------------------------------------------------
+Q: JS v/s JSX
+A: JS (JavaScript):
+    The normal programming language you already know.
+    Browser can understand it directly.
+    eg: const name = "Rohit";
+        console.log("Hello " + name);
+
+   JSX (JavaScript XML):
+    A syntax extension of JavaScript used in React.
+    Looks like HTML inside JavaScript, but it isn’t HTML — it gets compiled into plain JavaScript.
+    Browser does not understand JSX directly → React’s build tools (like Babel/Vite) convert JSX → JS.
+    eg: const name = "Rohit";
+        function App() {
+            return <h1>Hello {name}</h1>;  // 👈 JSX (looks like HTML, but is JS)
+        }
+
+        After compilation above code converts into:-
+        const name = "Rohit";
+        function App() {
+            return React.createElement("h1", null, "Hello " + name);
+        }
+
+------------------------------------------------------------------------------------
+
+** In Axios, the .post(url, data, config) signature means the second argument must always be the request body.
